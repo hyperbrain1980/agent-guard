@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-guard"
+version = "0.1.0-alpha"
+description = "Lightweight AI Agent Security Monitoring Tool"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "超脑", email = ""}
+]
+maintainers = [
+    {name = "超脑", email = ""}
+]
+keywords = [
+    "ai",
+    "agent",
+    "security",
+    "monitoring",
+    "langchain",
+    "llm",
+    "audit",
+    "compliance",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.1",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "structlog>=24.1.0",
+    "click>=8.1.0",
+    "pyyaml>=6.0.0",
+    "python-dotenv>=1.0.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.9",
+    "aiofiles>=23.2.0",
+    "sqlite-utils>=3.36.0",
+    "aiosqlite>=0.19.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+    "mypy>=1.9.0",
+]
+langchain = [
+    "langchain>=0.1.0",
+    "langchain-core>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/hyperbrain/agent-guard"
+Documentation = "https://github.com/hyperbrain/agent-guard#readme"
+Repository = "https://github.com/hyperbrain/agent-guard.git"
+Issues = "https://github.com/hyperbrain/agent-guard/issues"
+Changelog = "https://github.com/hyperbrain/agent-guard/releases"
+
+[project.scripts]
+agent-guard = "agent_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_guard*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false

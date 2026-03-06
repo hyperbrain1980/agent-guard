@@ -1,0 +1,21 @@
+# 测试覆盖率要求
+# 运行：pytest --cov=agent_guard --cov-report=html --cov-report=term-missing
+
+[run]
+source = agent_guard
+omit =
+    */tests/*
+    */ui/*
+    */__init__.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise AssertionError
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+
+show_missing = True
+precision = 2

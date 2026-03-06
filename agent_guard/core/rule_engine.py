@@ -51,11 +51,22 @@ class Rule:
                 "metadata": operation.metadata,
                 "re": re,
                 "Path": Path,
+                "str": str,
+                "int": int,
+                "len": len,
+                "any": any,
+                "all": all,
                 **context,
             }
             
-            # 执行条件表达式
-            result = eval(self.condition, {"__builtins__": {}}, eval_context)
+            # 执行条件表达式（允许安全的内置函数）
+            result = eval(self.condition, {"__builtins__": {
+                "str": str,
+                "int": int,
+                "len": len,
+                "any": any,
+                "all": all,
+            }}, eval_context)
             return bool(result)
         
         except Exception as e:
